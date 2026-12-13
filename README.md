@@ -4,7 +4,7 @@ An independent downloader with saved defaults and named modes for videos, music,
 
 ## Install
 
-Install Git, Python 3.11 or newer, and FFmpeg. Make sure `python`, `ffmpeg` and `ffprobe` are on PATH. Node.js is recommended for sites that require JavaScript.
+Start with Git and Python 3.11 or newer on PATH. Run these commands in PowerShell. The installer uses WinGet to install missing copies of FFmpeg (including ffprobe) and Node.js LTS. Windows may ask you to approve an installation.
 
 ```powershell
 git clone https://github.com/ICsharp1/hitomi-cli.git
@@ -13,7 +13,9 @@ cd hitomi-cli
 hitomi --settings
 ```
 
-The installer creates a private Python environment in the checkout. If the installer reports a PATH warning, add `%USERPROFILE%\.local\bin` to your user PATH and reopen your terminal.
+The installer creates a private Python environment in the checkout. If the installer reports a PATH warning, the command works in the current terminal. Add `%USERPROFILE%\.local\bin` to your user PATH for future terminals.
+
+If WinGet is unavailable, install Windows App Installer or put `ffmpeg`, `ffprobe`, and `node` on PATH yourself. Run `.\install.ps1 -SkipTools` to skip all three checks. The installer leaves existing Node.js versions in place. For sites that require JavaScript, use Node.js 22 or newer.
 
 ## Download
 

@@ -1,3 +1,5 @@
+param([switch]$SkipTools)
+
 $ErrorActionPreference = 'Stop'
 $bin = Join-Path $HOME '.local\bin'
 $launcher = Join-Path $bin 'hitomi.exe'
@@ -16,10 +18,14 @@ if (!(Test-Path -LiteralPath $python)) {
 }
 & $python -m pip install --disable-pip-version-check --upgrade --upgrade-strategy eager -e $PSScriptRoot
 if ($LASTEXITCODE) { throw 'Could not install the CLI.' }
+if (!$SkipTools) {
+    & (Join-Path $PSScriptRoot 'install-tools.ps1')
+}
 New-Item -ItemType Directory -Force -Path $bin | Out-Null
 Copy-Item -LiteralPath $source -Destination $launcher
 & $launcher --settings
 if ($LASTEXITCODE) { throw 'Could not verify the installed command.' }
 if (($env:Path -split ';').TrimEnd('\') -notcontains $bin) {
-    Write-Warning "Add $bin to PATH to use hitomi from any directory."
+    $env:Path = "$bin;$env:Path"
+    Write-Warning "Added $bin for this terminal. Add it to your user PATH for future terminals."
 }
