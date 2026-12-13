@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hitomi-cli-local"
+version = "1.0.0"
+description = "Personal media downloader with persistent defaults"
+requires-python = ">=3.11"
+dependencies = ["yt-dlp[default]>=2026.2.21", "gallery-dl>=1.31"]
+
+[project.scripts]
+hitomi = "hitomi_cli:main"
+
+[tool.setuptools]
+py-modules = ["hitomi_cli"]
