@@ -26,7 +26,9 @@ hitomi --download "URL"
 hitomi -d "URL"
 ```
 
-By default the CLI chooses the best available video up to 1080p, prefers MP4, and saves to `%USERPROFILE%\Downloads\Hitomi`. It downloads a single video when a link includes a playlist. A playlist-only URL selects its first item.
+By default the CLI chooses the best available video up to 1080p, prefers MP4, and saves to `%USERPROFILE%\Downloads\Hitomi`.
+
+**Playlist downloads are on by default.** A playlist link or a video link that includes a playlist downloads all available items into the configured folder. Use `hitomi -d "URL" --playlist off` for just the linked video or the first item of a playlist-only link.
 
 ## Save defaults
 
@@ -34,7 +36,7 @@ By default the CLI chooses the best available video up to 1080p, prefers MP4, an
 hitomi --settings
 hitomi --set folder "D:\Downloads\Videos"
 hitomi --set quality 1080p --set format mp4
-hitomi --set playlist on
+hitomi --set playlist off
 hitomi --reset
 ```
 
@@ -56,7 +58,7 @@ Modes store just the settings you give them. For example, changing the default f
 
 ```powershell
 hitomi -d "URL" --mode music --format flac
-hitomi -d "URL" --quality best --playlist on
+hitomi -d "URL" --quality best --playlist off
 ```
 
 | Setting | Accepted values |

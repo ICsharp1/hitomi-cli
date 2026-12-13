@@ -25,16 +25,25 @@ class SettingsTests(unittest.TestCase):
         self.enterContext(contextlib.redirect_stdout(io.StringIO()))
         self.enterContext(contextlib.redirect_stderr(io.StringIO()))
 
+    def test_playlists_enabled_by_default_with_single_item_opt_out(self):
+        url = "https://www.youtube.com/watch?v=jNQXAC9IVRw&list=PLexample"
+        args = cli.video_args(cli.DEFAULTS, url)
+        self.assertIn("--yes-playlist", args)
+        self.assertNotIn("--playlist-items", args)
+        single = cli.video_args(cli.DEFAULTS | {"playlist": "off"}, url)
+        self.assertIn("--no-playlist", single)
+        self.assertEqual(single[single.index("--playlist-items") + 1], "1")
+
     def test_modes_follow_defaults_and_overrides_do_not_leak(self):
         self.assertEqual(cli.main(["--add-mode", "Music", "--format", "mp3"]), 0)
-        self.assertEqual(cli.main(["--set", "quality", "720", "--set", "playlist", "on"]), 0)
+        self.assertEqual(cli.main(["--set", "quality", "720", "--set", "playlist", "off"]), 0)
         self.assertEqual(cli.main(["--mode", "music", "--set", "format", "m4a"]), 0)
         url = "https://example.org/video.mp4?a=1&b=2"
         with patch.object(cli, "download", return_value=0) as run:
             for args, fmt in [(["--mode", "music", "--format", "wav"], "wav"),
                               (["--mode", "music"], "m4a"), ([], "mp4")]:
                 self.assertEqual(cli.main(["-d", url, *args]), 0)
-                run.assert_called_with(cli.DEFAULTS | {"format": fmt, "playlist": "on", "quality": "720p"}, url)
+                run.assert_called_with(cli.DEFAULTS | {"format": fmt, "playlist": "off", "quality": "720p"}, url)
         self.assertEqual(cli.main(["--reset"]), 0)
         self.assertEqual(cli.read_settings(), ({}, {"music": {"format": "m4a"}}))
         self.assertEqual(cli.main(["--remove-mode", "music"]), 0)

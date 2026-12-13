@@ -17,7 +17,7 @@ DEFAULTS = {
     "folder": str(Path.home() / "Downloads" / "Hitomi"),
     "format": "mp4",
     "quality": "1080p",
-    "playlist": "off",
+    "playlist": "on",
     "engine": "auto",
     "hitomi-path": "",
 }
